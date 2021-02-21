@@ -56,11 +56,11 @@
 
 2. add connections settings 
 
-rpcuser={USERNAME}
-rpcpassword={PASSWORD}
-rpcsslcertificatechainfile={PATH TO}cert.pem
-rpcsslprivatekeyfile={PATH TO}key.pem
-rpcallowip={YOUR_IP}
+> rpcuser={USERNAME}  
+> rpcpassword={PASSWORD}  
+> rpcsslcertificatechainfile={PATH TO}cert.pem  
+> rpcsslprivatekeyfile={PATH TO}key.pem  
+> rpcallowip={YOUR_IP}  
 
 3. Ctrl+X 
 4. Print Y and press Enter button

@@ -1,0 +1,77 @@
+## Install
+
+`sudo apt-get update`
+
+`sudo apt-get install git autoconf libtool build-essential libboost-all-dev libssl-dev libdb++-dev libminiupnpc-dev automake`
+
+`git clone https://github.com/miguelfreitas/twister-core.git`
+
+`cd twister-core`
+
+`./autotool.sh`
+
+`./configure`
+
+`make -j {CORES}`
+
+## Configuration & web gui
+
+`mkdir ~/.twister`
+
+`chmod 600 ~/.twister/twister.conf`
+
+`git clone https://github.com/miguelfreitas/twister-html.git ~/.twister/html`
+
+## Setup firewall (using ufw)
+
+### Install UFW iptables client to update server firewall rules
+
+`sudo apt-get install ufw`
+
+### Allow remote connections to support the network infrastructure
+
+`sudo ufw allow 6550`
+
+`sudo ufw allow 7550`
+
+### Optionally, restrict client connection by specified IP address
+
+`sudo ufw allow from {YOUR_IP} to any port 28332`
+
+### Important: add ssh (22 by default) port to the IP whitelist 
+
+`sudo ufw allow 22`
+
+### Enable firewall 
+
+`sudo ufw enable`
+
+## Generate self-signed SSL certificates (need to be accepted in your browser)
+
+`openssl req -x509 -newkey rsa:4096 -keyout key.pem -out cert.pem -days 365 -nodes`
+
+## Setup twisterd config
+
+`rpcuser={USERNAME}`
+
+`rpcpassword={PASSWORD}`
+
+`rpcsslcertificatechainfile={PATH TO}cert.pem`
+
+`rpcsslprivatekeyfile={PATH TO}key.pem`
+
+`rpcallowip={YOUR_IP}`
+
+## Run twisterd node
+
+`./twisterd -rpcssl`
+
+## Connect to the remote node 
+
+1. Open https://{SERVER_IP:28332} in your browser
+2. Provide HTTP auth {USERNAME} and {PASSWORD} 
+3. Optionally, support the network or promote your posts by share CPU core in the "Settings" Tab
+
+## Issues 
+
+1. Ubuntu 18.04 have deprecated libboost dependencies, just upgrade it to 20.04 if you compiling latest twister-core version

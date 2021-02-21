@@ -2,7 +2,7 @@
 
 `sudo apt-get update`
 
-`sudo apt-get install git autoconf libtool build-essential libboost-all-dev libssl-dev libdb++-dev libminiupnpc-dev automake`
+`sudo apt-get install git autoconf libtool build-essential libboost-all-dev libssl-dev libdb++-dev libminiupnpc-dev automake nano`
 
 `git clone https://github.com/miguelfreitas/twister-core.git`
 
@@ -52,6 +52,10 @@
 
 ## Setup twisterd config
 
+1. nano ~/.twister/twister.conf
+
+2. add connections settings 
+
 `rpcuser={USERNAME}`
 
 `rpcpassword={PASSWORD}`
@@ -61,6 +65,9 @@
 `rpcsslprivatekeyfile={PATH TO}key.pem`
 
 `rpcallowip={YOUR_IP}`
+
+3. Ctrl+X 
+4. Print Y and press Enter button
 
 ## Run twisterd node
 

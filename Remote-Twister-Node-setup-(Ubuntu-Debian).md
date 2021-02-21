@@ -46,7 +46,7 @@
 
 `sudo ufw enable`
 
-## Generate self-signed SSL certificates (need to be accepted in your browser)
+## Generate self-signed SSL certificate (need to be accepted in your browser)
 
 `openssl req -x509 -newkey rsa:4096 -keyout key.pem -out cert.pem -days 365 -nodes`
 
@@ -54,7 +54,7 @@
 
 1. nano ~/.twister/twister.conf
 
-2. add connections settings 
+2. add connection settings 
 
 > rpcuser={USERNAME}  
 > rpcpassword={PASSWORD}  

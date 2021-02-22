@@ -46,6 +46,10 @@
 
 `sudo ufw enable`
 
+### Check port status
+
+[6550](https://www.yougetsignal.com/tools/open-ports/?port=6550), [7550](https://www.yougetsignal.com/tools/open-ports/?port=7550)
+
 ## Generate self-signed SSL certificate (need to be accepted in your browser)
 
 `openssl req -x509 -newkey rsa:4096 -keyout key.pem -out cert.pem -days 365 -nodes`
@@ -78,3 +82,4 @@
 ## Issues 
 
 1. Ubuntu 18.04 have deprecated libboost dependencies, just upgrade it to 20.04 if you compiling latest twister-core version
+2. If ports 6550/7550 still closed, make sure you have dedicated (the white) IP

@@ -82,4 +82,4 @@
 ## Issues 
 
 1. Ubuntu 18.04 have deprecated libboost dependencies, just upgrade it to 20.04 if you compiling latest twister-core version
-2. If ports 6550/7550 still closed, make sure you have dedicated (the white) IP
+2. If ports 6550/7550 still closed, make sure you have dedicated (the white) IP and port forwarding enabled in the router (if exists)

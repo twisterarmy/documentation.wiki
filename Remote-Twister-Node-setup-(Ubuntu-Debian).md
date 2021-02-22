@@ -76,8 +76,9 @@
 ## Connect to the remote node 
 
 1. Open https://{SERVER_IP:28332} in your browser
-2. Provide HTTP auth {USERNAME} and {PASSWORD} 
-3. Optionally, support the network or promote your posts by share CPU core in the "Settings" Tab
+2. Accept self-signed certificate warning
+3. Provide HTTP auth {USERNAME} and {PASSWORD} 
+4. Optionally, support the network or promote your posts by sharing some CPU cores in the "Settings" Tab
 
 ## Issues 
 

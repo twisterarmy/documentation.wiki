@@ -24,6 +24,18 @@ https://twitter.com/TwisterPtoP
 #### Unofficial Twister Movement (\@twisterarmy)
 https://github.com/twisterarmy
 
+#### English Wikipedia 
+https://en.wikipedia.org/wiki/Twister_(software)
+
+#### Press about Twister
+[Twister: децентрализованный p2p-микроблоггинг](https://xakep.ru/2015/03/02/twister/)  
+[Twister: Децентрализованный, P2P аналог Twitter'a](https://habr.com/ru/post/208472/)  
+
+#### Announcements 
+[twister - a P2P microblogging platform ](https://ui.adsabs.harvard.edu/abs/2013arXiv1312.7152F/abstract)  
+[Introducing Twister: a fully decentralized P2P microblogging platform leveraging both the Bitcoin and BitTorrent protocols.](https://www.reddit.com/r/Bitcoin/comments/1u1flx/introducing_twister_a_fully_decentralized_p2p/)  
+[Twister: the development of a peer-to-peer microblogging platform](https://www.tandfonline.com/doi/abs/10.1080/17445760.2015.1053808?src=recsys&journalCode=gpaa20)  
+
 ### Application screenshots 
 
 ![screenshot_nin1](https://raw.githubusercontent.com/twisterarmy/media/main/screenshot_nin1.png)

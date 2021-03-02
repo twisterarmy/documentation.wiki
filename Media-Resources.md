@@ -12,6 +12,9 @@ http://twister.net.co (deprecated, static version)
 #### Official Twister Repository 
 https://github.com/miguelfreitas/twister-core
 
+#### Google Groups Community
+https://groups.google.com/g/twister-dev
+
 #### Community Twister Wikipedia (managed by \@jpfox)
 http://wiki.twister.net.co
 
@@ -26,6 +29,9 @@ https://github.com/twisterarmy
 
 #### English Wikipedia 
 https://en.wikipedia.org/wiki/Twister_(software)
+
+#### Some lost materials could be found here
+http://web.archive.org
 
 #### Press about Twister
 [Twister: децентрализованный p2p-микроблоггинг](https://xakep.ru/2015/03/02/twister/)  

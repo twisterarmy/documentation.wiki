@@ -51,3 +51,8 @@ http://web.archive.org
 ![screenshot_timeline1](https://raw.githubusercontent.com/twisterarmy/media/main/screenshot_timeline1.png)
 
 ![android-timeline1](https://raw.githubusercontent.com/twisterarmy/media/main/android-timeline1.png)
+
+#### twister.net.co contents license 
+CC (CC BY)  
+![CC BY](https://licensebuttons.net/l/by/3.0/88x31.png)  
+https://github.com/miguelfreitas/twister-core/issues/447#issuecomment-789339568

@@ -73,6 +73,26 @@
 
 `./twisterd -rpcssl`
 
+## Run twisterd on startup
+
+`sudo apt-get cron nano`
+
+`crontab -e` 
+
+select nano editor 
+
+add following line:
+
+`@reboot ./twister-core/twisterd`
+
+or SSL enabled 
+
+`@reboot ./twister-core/twisterd -rpcssl`
+
+Ctrl+x 
+
+press Y
+
 ## Connect to the remote node 
 
 1. Open https://{SERVER_IP:28332} in your browser

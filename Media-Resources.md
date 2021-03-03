@@ -56,3 +56,6 @@ http://web.archive.org
 CC (CC BY)  
 ![CC BY](https://licensebuttons.net/l/by/3.0/88x31.png)  
 https://github.com/miguelfreitas/twister-core/issues/447#issuecomment-789339568
+
+#### twister-core license 
+MIT License

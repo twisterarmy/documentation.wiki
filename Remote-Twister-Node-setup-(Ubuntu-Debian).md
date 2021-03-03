@@ -75,7 +75,7 @@
 
 ## Run twisterd on startup
 
-`sudo apt-get cron nano`
+`sudo apt-get install cron nano`
 
 `crontab -e` 
 

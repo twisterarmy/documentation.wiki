@@ -29,6 +29,8 @@ Original answer by @miguelfreitas
 > - it ranks peers from the most available to the least
 > - it serves DNS requests (reporting the list of the most available known peers
 
+***
+
 Q. Для чего необходима запись NS и почему нельзя обойтись статичным IP?  
 A. Запись NS необходима для других нод, на которых запущен twister-seeder. Таким образом, происходит делегирование поддомена вашей ноды другим узлам. Например, если адрес текущей ноды twisterarmyseed.tk, то обращение к nonstd.twisterarmyseed.tk будет возвращать адреса других узлов. 
 
@@ -39,6 +41,8 @@ Original answer by @miguelfreitas
 > Actually it is the NS record that is important. I’m not specialist but my understanding is that you are delegating a subdomain to another server (the one running twister-seeder).
 > 
 > The A record would just resolve directly to another IP. What we want is to redirect the client to request the answer from that IP. Type ‘host seed.twister.net.co’ to see what i mean.
+
+***
 
 Q. Какой регистратор домена наиболее оптимален для twister-seeder?  
 A. Для данной цели может использоваться любой регистратор, позволяющий добавлять свои NS. 
@@ -57,6 +61,8 @@ A. Это может означать то, что ни одна из нод twi
 
 Или:  
 `static const string mainnet_seeds[] = {"IP of twisterseed.tk","IP of twisterarmyseed.tk","seed.twister.net.co","seed2.twister.net.co","seed3.twister.net.co",""};`
+
+***
 
 Q. После отключения сервиса systemd-resolved `sudo systemctl stop systemd-resolved` не работает обновление системы (нет подключения)   
 A. Для решения проблемы, необходимо в файле /etc/systemd/resolved.conf добавить в конец файла строку `DNSOverTLS=yes` и перезагрузить сервер, таким образом, порт 53 будет оставаться свободным.

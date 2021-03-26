@@ -52,11 +52,16 @@ A. Это может означать то, что ни одна из нод twi
 
 Для решения данной проблемы, необходимо узнать адрес доступной сети, разместив соответствующий тикет здесь или на в [официальной ветке twister-seeder](https://github.com/miguelfreitas/twister-seeder/issues). После чего добавить в начало массива неофициальные адреса seeder-нод, например, twisterarmyseed.tk или twisterseed.tk (состоянием на 2021 год) или указать их IP, который может быть получен командой host. После добавления новых нод, необходимо повторно скомилировать приложение.
 
-Пример:
+Пример:  
 `static const string mainnet_seeds[] = {"twisterseed.tk","twisterarmyseed.tk","seed.twister.net.co","seed2.twister.net.co","seed3.twister.net.co",""};`
 
-Или:
+Или:  
 `static const string mainnet_seeds[] = {"IP of twisterseed.tk","IP of twisterarmyseed.tk","seed.twister.net.co","seed2.twister.net.co","seed3.twister.net.co",""};`
+
+Q. После отключения сервиса systemd-resolved `sudo systemctl stop systemd-resolved` не работает обновление системы / _нет доступа интернет_  
+A. Для решения проблемы, необходимо в файле /etc/systemd/resolved.conf добавить в конец файла строку DNSOverTLS=yes и перезагрузить сервер, таким образом, порт 53 будет оставаться свободным.
+
+
 
 ### Ссылки
 

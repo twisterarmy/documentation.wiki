@@ -58,10 +58,8 @@ A. Это может означать то, что ни одна из нод twi
 Или:  
 `static const string mainnet_seeds[] = {"IP of twisterseed.tk","IP of twisterarmyseed.tk","seed.twister.net.co","seed2.twister.net.co","seed3.twister.net.co",""};`
 
-Q. После отключения сервиса systemd-resolved `sudo systemctl stop systemd-resolved` не работает обновление системы / _нет доступа интернет_  
-A. Для решения проблемы, необходимо в файле /etc/systemd/resolved.conf добавить в конец файла строку DNSOverTLS=yes и перезагрузить сервер, таким образом, порт 53 будет оставаться свободным.
-
-
+Q. После отключения сервиса systemd-resolved `sudo systemctl stop systemd-resolved` не работает обновление системы (нет подключения) 
+A. Для решения проблемы, необходимо в файле /etc/systemd/resolved.conf добавить в конец файла строку `DNSOverTLS=yes` и перезагрузить сервер, таким образом, порт 53 будет оставаться свободным.
 
 ### Ссылки
 

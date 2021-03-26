@@ -52,7 +52,7 @@ A. Для данной цели может использоваться любо
 ### Решение проблем
 
 Q. twister-seeder не находит новые ноды с сообщением `0/2 available (2 tried in 333s, 0 new, 0 active), 0 banned; 31 DNS requests, 13 db queries`  
-A. Это может означать то, что ни одна из нод twister-seeder не доступна. Список данных нод предоставлен в [файле main.cpp](https://github.com/miguelfreitas/twister-seeder/blob/c27dc82cd21d351f49017dafae564cd894e7910b/main.cpp#L426). 
+A. Это может означать то, что ни одна из нод twister-seeder не доступна и ваша нода не может получить инициальный список адресов для их последующей индексации. Список данных нод предоставлен в [файле main.cpp](https://github.com/miguelfreitas/twister-seeder/blob/c27dc82cd21d351f49017dafae564cd894e7910b/main.cpp#L426). 
 
 Для решения данной проблемы, необходимо узнать адрес доступной сети, разместив соответствующий тикет здесь или на в [официальной ветке twister-seeder](https://github.com/miguelfreitas/twister-seeder/issues). После чего добавить в начало массива неофициальные адреса seeder-нод, например, twisterarmyseed.tk или twisterseed.tk (состоянием на 2021 год) или указать их IP, который может быть получен командой host. После добавления новых нод, необходимо повторно скомилировать приложение.
 

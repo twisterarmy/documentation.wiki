@@ -30,7 +30,9 @@ Original answer by @miguelfreitas
 > - it serves DNS requests (reporting the list of the most available known peers
 
 Q. Для чего необходима запись NS и почему нельзя обойтись статичным IP?  
-A. Запись NS необходима для других нод, на которых запущен twister-seeder. Таким образом, происходит делегирование поддомена вашей ноды другим узлам. Например, если адрес текущей ноды twisterarmyseed.tk, то обращение к nonstd.twisterarmyseed.tk будет возвращать адреса других узлов.
+A. Запись NS необходима для других нод, на которых запущен twister-seeder. Таким образом, происходит делегирование поддомена вашей ноды другим узлам. Например, если адрес текущей ноды twisterarmyseed.tk, то обращение к nonstd.twisterarmyseed.tk будет возвращать адреса других узлов. 
+
+Это может быть отображено более наглядно с помощью команды `host nonstd.twisterarmyseed.tk`, где twisterarmyseed.tk - адрес хоста и twisterarmydns.tk - адрес NS
 
 Original answer by @miguelfreitas
 

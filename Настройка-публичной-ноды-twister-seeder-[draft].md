@@ -27,19 +27,21 @@ twisterarmydns2.tk A Server IP
 При регистрации данные домены были добавлены в корзину и оформлены на 12 месяцев бесплатно. 
 В процессе они могут быть пролонгированы на платной основе.
 
-### Подготовка операционной системы
+### Подготовка системы
 
-#### Технические требования
+#### Технические требования к аппаратной части
 
 Для корректной работы twister-seeder, потребуется "белый" IP и доступ из сети по 53 порту. Большинство VPS предоставляют все необходимое для поднятия публичной ноды, но некоторые из них могут иметь ограничение в регламенте, касающиеся поисковых сервисов, которые создают нагрузку на трафик. Тем не менее, twister-seeder не требователен к ресурсам и может быть запущен на минимальном тарифе. Для этих целей можно порекомендовать yourserver.se, который так же является абузоустойчивым и принимающим оплату в криптовалюте.
 
 Ниже представлены технические требования согласно сетевой нагрузке состоянием на 2021:
 
-`RAM: 0.2% 3Gb`  
-`CPU: 0.3% Intel Core 2 duo`  
-`Bandwidth: 100Kb per minute`
+```
+RAM: 0.2% 3Gb 
+CPU: 0.3% Intel Core 2 duo
+Bandwidth: 100Kb per minute
 
-`(default settings, on 7/119 available)`
+(default settings, on 7/119 available)
+```
 
 #### Настройка маршрутизации
 
@@ -52,7 +54,65 @@ twisterarmydns2.tk A Server IP
 
 ### Установка
 
+Установите зависимости ПО:
+
+`sudo apt-get install build-essential libboost-all-dev libssl-dev`
+
+Загрузите последнюю версию twister-seeder:
+
+`git clone https://github.com/miguelfreitas/twister-seeder.git`
+
+Перейдите в директорию twister-seeder и скомпилируйте dnsseed:
+
+`cd twister-seeder`
+
+`make`
+
 ### Запуск
+
+Отключите сервис systemd-resolved для освобождения 53 порта
+
+`sudo systemctl stop systemd-resolved`
+
+Или добавьте следующую строку в конец файла /etc/systemd/resolved.conf
+
+`DNSOverTLS=yes`
+
+Запустите dnsseed от root
+
+`sudo ./dnsseed -h twisterarmyseed.tk -n twisterarmydns.tk`
+
+Если с момента регистрации домена прошло более 24 часов, убедитесь что dnsseed доступен в сети:
+
+`host -a twisterarmyseed.tk twisterarmydns.tk`
+
+Результат:
+
+```
+Trying "twisterarmyseed.tk"
+Using domain server:
+Name: twisterarmydns.tk
+Address: 95.158.54.246#53
+Aliases: 
+
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 18126
+;; flags: qr aa rd; QUERY: 1, ANSWER: 3, AUTHORITY: 0, ADDITIONAL: 0
+
+;; QUESTION SECTION:
+;twisterarmyseed.tk.		IN	ANY
+
+;; ANSWER SECTION:
+twisterarmyseed.tk.	40000	IN	NS	twisterarmydns.tk.
+twisterarmyseed.tk.	60	IN	A	91.199.223.71
+twisterarmyseed.tk.	60	IN	A	146.185.185.41
+
+Received 99 bytes from 95.158.54.246#53 in 0 ms
+```
+#### Поддержите сеть
+
+Предоставьте адрес вашей ноды узлам twiter-core, отправив ваш адрес в официальный репозиторий:
+
+https://github.com/miguelfreitas/twister-core/commit/323314ebf3e08bb2dd3e307e664a4ec055fa9dcc
 
 ### Частые вопросы 
 
@@ -107,6 +167,7 @@ A. Для решения проблемы, необходимо в файле /e
 
 ### Ссылки
 
+[Официальная документация](https://github.com/miguelfreitas/twister-seeder/blob/master/README.md)
 [Help decentralize twister even more!](http://web.archive.org/web/20150318175101/http://twister.net.co/?p=410)
 
 ### Примечания

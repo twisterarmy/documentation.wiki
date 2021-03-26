@@ -175,7 +175,7 @@ A. Для решения проблемы, необходимо в файле /e
 
 ### Ссылки
 
-[Официальная документация](https://github.com/miguelfreitas/twister-seeder/blob/master/README.md)
+[Официальная документация](https://github.com/miguelfreitas/twister-seeder/blob/master/README.md)  
 [Help decentralize twister even more!](http://web.archive.org/web/20150318175101/http://twister.net.co/?p=410)
 
 ### Примечания

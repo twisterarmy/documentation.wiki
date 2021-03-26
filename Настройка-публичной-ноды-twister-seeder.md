@@ -70,3 +70,7 @@ A. Для решения проблемы, необходимо в файле /e
 ### Ссылки
 
 [Help decentralize twister even more!](http://web.archive.org/web/20150318175101/http://twister.net.co/?p=410)
+
+### Благодарности
+
+@dryabov

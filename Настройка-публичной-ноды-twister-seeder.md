@@ -40,6 +40,11 @@ Original answer by @miguelfreitas
 > 
 > The A record would just resolve directly to another IP. What we want is to redirect the client to request the answer from that IP. Type ‘host seed.twister.net.co’ to see what i mean.
 
+Q. Какой регистратор домена наиболее оптимален для twister-seeder?  
+A. Для данной цели может использоваться любой регистратор, позволяющий добавлять свои NS. 
+
+В качестве бесплатного варианта, могут использоваться провайдеры dot.tk (первый год) или nic.ua (с доменным уровнем pp.ua на постоянной основе).
+
 ### Решение проблем
 
 ### Ссылки

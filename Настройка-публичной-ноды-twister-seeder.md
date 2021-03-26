@@ -29,6 +29,15 @@ Original answer by @miguelfreitas
 > - it ranks peers from the most available to the least
 > - it serves DNS requests (reporting the list of the most available known peers
 
+Q. Для чего необходима запись NS и почему нельзя обойтись статичным IP?  
+A. 
+
+Original answer by @miguelfreitas
+
+> Actually it is the NS record that is important. I’m not specialist but my understanding is that you are delegating a subdomain to another server (the one running twister-seeder).
+> 
+> The A record would just resolve directly to another IP. What we want is to redirect the client to request the answer from that IP. Type ‘host seed.twister.net.co’ to see what i mean.
+
 ### Решение проблем
 
 ### Ссылки

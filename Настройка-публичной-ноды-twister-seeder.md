@@ -21,6 +21,14 @@
 Q. Нужна ли отдельная установка twister-seeder наряду с twister-core и выполняет ли twister-core ту же функцию?  
 A. twister-seeder является отдельной сервисной службой. Это менее ресурсоемкое ПО, выполняющее принципиально другие задачи, подобно bitcoin-seeder и bitcoin-core, где первый осуществляет сетевую маршрутизацию, а второй - является кошельком для приватного ключа twister-core а также набором инструментов для обмена сообщениями.
 
+Original answer by @miguelfreitas
+
+> It does:
+> - it is a crawler of all the known peers,
+> - it keeps track of the uptime/availability of each peer
+> - it ranks peers from the most available to the least
+> - it serves DNS requests (reporting the list of the most available known peers
+
 ### Решение проблем
 
 ### Ссылки

@@ -5,7 +5,6 @@
 
 ***
 
-
 Публичная нода [twister-seeder](https://github.com/miguelfreitas/twister-seeder) - служебный сервис для поддержки сетевой инфраструктуры [twister-core](https://github.com/miguelfreitas/twister-core), включающий в себя поисковый сервер доступных нод twisterd и DNS сервер, служащий для их ретрансляции новым узлам, которые впервые подключаются к сети twister.
 
 Оригинальное описание из официального блога twister.net.co ([архив](http://web.archive.org/web/20150318175101/http://twister.net.co/?p=410))  
@@ -116,6 +115,27 @@ twisterarmyseed.tk.	60	IN	A	146.185.185.41
 
 Received 99 bytes from 95.158.54.246#53 in 0 ms
 ```
+#### Автоматический запуск при старте системы
+
+1. Создайте в домашней директории root файл twister-seeder.sh со следующим содержимым:  
+
+```
+systemctl stop systemd-resolved  
+/{PATH_TO}/dnsseed -h twisterarmyseed.tk -n twisterarmydns.tk
+```
+
+2. Отредактируйте задание crontab от пользователя root: 
+
+`sudo crontab -e`
+
+3. Добавьте следующую строку в последней строке:
+
+`@reboot /root/twister-seeder.sh`
+
+#### Запуск в фоновом режиме  
+
+Используйте утилиту screen для ручного запуска twister-seeder без привязки к сессии SSH.
+
 #### Поддержите сеть
 
 Предоставьте адрес вашей ноды узлам twiter-core, отправив ваш адрес в официальный репозиторий:

@@ -1,5 +1,7 @@
 Публичная нода [twister-seeder](https://github.com/miguelfreitas/twister-seeder) - служебный сервис для поддержки сетевой инфраструктуры [twister-core](https://github.com/miguelfreitas/twister-core), включающий в себя поисковый сервер доступных нод twisterd и DNS сервер, служащий для их ретрансляции новым узлам, которые впервые подключаются к сети twister.
 
+Без активных узлов DNS seeder, новые пользователи twister-core не смогут получить инициальный список IP адресов для загрузки blockchain, кроме как указав известный IP:port, или рабтающий адрес DNS вручную.
+
 Оригинальное описание из официального блога twister.net.co ([архив](http://web.archive.org/web/20150318175101/http://twister.net.co/?p=410))  
 
 > DNS Seeders When twisterd is executed for the first time, it must locate some initial nodes to join the peer-to-peer network. twister, like Bitcoin, does that by trying a couple of special DNS servers (seeders) which provide an updated list of known peers. Currently twisterd is configured to try 4 different DNS Seeders but 3 of them depend on twister.net.co domain by Godaddy’s infrastructure. Some countries are known to have attacked this domain in order to prevent twister’s initial bootstrapping.
@@ -19,11 +21,15 @@
 
 Расcмотрим на примере ноды twisterarmy.
 На данный момент мы используем бесплатный сервис dot.tk и три домена:
-
+```
 twisterarmyseed.tk NS twisterarmydns.tk, twisterarmydns2.tk  
-twisterarmydns.tk A Server IP  
-twisterarmydns2.tk A Server IP  
 
+twisterarmydns.tk A Server IP  
+twisterarmydns.tk CNAME twisterarmyseed.tk  
+
+twisterarmydns2.tk A Server IP  
+twisterarmydns2.tk CNAME twisterarmyseed.tk 
+```
 При регистрации данные домены были добавлены в корзину и оформлены на 12 месяцев бесплатно. 
 В процессе они могут быть пролонгированы на платной основе.
 
@@ -70,11 +76,9 @@ Bandwidth: 100Kb per minute
 
 ### Запуск
 
-Отключите сервис systemd-resolved для освобождения 53 порта
+Отключите сервис systemd-resolved для освобождения 53 порта (Ubuntu)
 
-`sudo systemctl stop systemd-resolved`
-
-Или добавьте следующую строку в конец файла /etc/systemd/resolved.conf
+/etc/systemd/resolved.conf
 
 `DNSOverTLS=yes`
 
@@ -108,12 +112,28 @@ twisterarmyseed.tk.	60	IN	A	146.185.185.41
 
 Received 99 bytes from 95.158.54.246#53 in 0 ms
 ```
+
+Результат выполнения текущей команды зависит от времени кеширования 
+DNS сервера
+
+```
+nslookup twisterarmyseed.tk
+Server:		127.0.0.53
+Address:	127.0.0.53#53
+
+Non-authoritative answer:
+Name:	twisterarmyseed.tk
+Address: 95.158.54.246
+```
+
+После завершения настройки, DNS seeder будет возвращать адреса активных узлов из файла 
+`dnsseed.dump`
+
 #### Автоматический запуск при старте системы
 
 1. Создайте в домашней директории root файл twister-seeder.sh со следующим содержимым:  
 
 ```
-systemctl stop systemd-resolved  
 /{PATH_TO}/dnsseed -h twisterarmyseed.tk -n twisterarmydns.tk
 ```
 
@@ -138,7 +158,7 @@ https://github.com/miguelfreitas/twister-core/commit/323314ebf3e08bb2dd3e307e664
 ### Частые вопросы 
 
 Q. Нужна ли отдельная установка twister-seeder наряду с twister-core и выполняет ли twister-core ту же функцию?  
-A. twister-seeder является отдельной сервисной службой. Это менее ресурсоемкое ПО, выполняющее принципиально другие задачи, подобно bitcoin-seeder и bitcoin-core, где первый осуществляет сетевую маршрутизацию, а второй - является кошельком для приватного ключа twister-core а также набором инструментов для обмена сообщениями.
+A. twister-seeder является отдельной сервисной службой. состоянием на 2021 год может потребоваться запуск twister-core для поиска активных нод (см. ниже). после чего постоянная работа twister-core не требуется.
 
 Original answer by @miguelfreitas
 
@@ -151,9 +171,7 @@ Original answer by @miguelfreitas
 ***
 
 Q. Для чего необходима запись NS и почему нельзя обойтись статичным IP?  
-A. Запись NS необходима для других нод, на которых запущен twister-seeder. Таким образом, происходит делегирование поддомена вашей ноды другим узлам. Например, если адрес текущей ноды twisterarmyseed.tk, то обращение к nonstd.twisterarmyseed.tk будет возвращать адреса других узлов. 
-
-Это может быть отображено более наглядно с помощью команды `host nonstd.twisterarmyseed.tk`, где twisterarmyseed.tk - адрес хоста и twisterarmydns.tk - адрес NS
+A. Альтернативой DNS seeder может быть добавление IP адресов в шестнадцатеричном формате (файл [chainparams.cpp](https://github.com/miguelfreitas/twister-core/blob/master/src/chainparams.cpp#L17)) это требует включение адреса в официальный релиз а также обновление пользовательских twister-core.
 
 Original answer by @miguelfreitas
 
@@ -171,29 +189,37 @@ A. Для данной цели может использоваться любо
 ### Решение проблем
 
 Q. twister-seeder не находит новые ноды с сообщением `0/2 available (2 tried in 333s, 0 new, 0 active), 0 banned; 31 DNS requests, 13 db queries`  
-A. Это может означать то, что ни одна из нод twister-seeder не доступна и ваша нода не может получить инициальный список адресов для их последующей индексации. Список данных нод предоставлен в [файле main.cpp](https://github.com/miguelfreitas/twister-seeder/blob/c27dc82cd21d351f49017dafae564cd894e7910b/main.cpp#L426). 
+A. Это может означать, что ни одна из нод twister-seeder не доступна и DNS seeder не может получить инициальный список адресов. При наличии соединения (connections) в twister-core, в качестве решения, можно передать инициальный набор адресов в twister-seeder, для этого необходимо добавить адрес активной ноды в файл
 
-Для решения данной проблемы, необходимо узнать адрес доступной сети, разместив соответствующий тикет здесь или на в [официальной ветке twister-seeder](https://github.com/miguelfreitas/twister-seeder/issues). После чего добавить в начало массива неофициальные адреса seeder-нод, например, twisterarmyseed.tk или twisterseed.tk (состоянием на 2021 год) или указать их IP, который может быть получен командой host. После добавления новых нод, необходимо повторно скомилировать приложение.
+https://github.com/miguelfreitas/twister-seeder/blob/4bffed04cee748b5354afc78f1cbf73cc0756574/main.cpp#L432
 
-Пример:  
-`static const string mainnet_seeds[] = {"twisterseed.tk","twisterarmyseed.tk","seed.twister.net.co","seed2.twister.net.co","seed3.twister.net.co",""};`
+`db.Add(CService("NODE_IP", 28333, true), true);`
 
-Или:  
-`static const string mainnet_seeds[] = {"IP of twisterseed.tk","IP of twisterarmyseed.tk","seed.twister.net.co","seed2.twister.net.co","seed3.twister.net.co",""};`
+при этом, twister-core должен быть запущен на открытом порту 28333
+для корректной работы twister-seeder, в сети должен присутствовать как минимум один узел на порту 28333.
+
+`./twisterd -port=28333`
+
+после чего повторно скомпиллировать dnsseed.
 
 ***
 
 Q. После отключения сервиса systemd-resolved `sudo systemctl stop systemd-resolved` не работает обновление системы (нет подключения)   
-A. Для решения проблемы, необходимо в файле /etc/systemd/resolved.conf добавить в конец файла строку `DNSOverTLS=yes` и перезагрузить сервер, таким образом, порт 53 будет оставаться свободным.
+A. Для решения проблемы, необходимо в файле /etc/systemd/resolved.conf раскомментировать строку `DNSOverTLS=yes` и перезагрузить сервер, таким образом, порт 53 будет оставаться свободным.
 
 ### Ссылки
 
 [Официальная документация](https://github.com/miguelfreitas/twister-seeder/blob/master/README.md)  
 [Help decentralize twister even more!](http://web.archive.org/web/20150318175101/http://twister.net.co/?p=410)
 
+Дополнительные инструменты
+[Go Language dns seeder for Bitcoin based networks ](https://github.com/gombadi/dnsseeder)
+[Go Language utility to encode/decode ip addresses for the Twister Network](https://github.com/gombadi/nonstd)
+[Generic altcoin DNS seeder](https://github.com/team-exor/generic-seeder)
+
 ### Примечания
 
-Организация публичной ноды twister-seeder позволит также иметь возможность запуска удаленной ноды twister-core для удобного доступа к twister или любого ПК или смартфона. Для легкой и безопасной настройки удаленной ноды twister-core, используйте менеджер установки [twister-cli-installer](https://github.com/twisterarmy/twister-cli-installer) или следующую страницу документации [Remote Twister Node setup (Ubuntu Debian)](https://github.com/twisterarmy/documentation/wiki/Remote-Twister-Node-setup-(Ubuntu-Debian)).
+Организация публичной ноды twister-seeder позволит также иметь возможность запуска удаленной ноды twister-core для удобного доступа к twister или любого ПК или смартфона. Для упрощенной настройки удаленной ноды twister-core, используйте менеджер установки [twister-cli-installer](https://github.com/twisterarmy/twister-cli-installer) или следующую страницу документации [Remote Twister Node setup (Ubuntu Debian)](https://github.com/twisterarmy/documentation/wiki/Remote-Twister-Node-setup-(Ubuntu-Debian)).
 
 ### Благодарности
 

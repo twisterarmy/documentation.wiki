@@ -46,7 +46,7 @@
 
 ### Check port status
 
-[6550](https://www.yougetsignal.com/tools/open-ports/?port=6550), [7550](https://www.yougetsignal.com/tools/open-ports/?port=7550)
+[28333](https://www.yougetsignal.com/tools/open-ports/?port=28333)
 
 ## Generate self-signed SSL certificate (need to be accepted in your browser)
 

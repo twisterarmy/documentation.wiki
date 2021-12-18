@@ -28,15 +28,13 @@
 
 `sudo apt-get install ufw`
 
-### Allow remote connections to support the network infrastructure
+### Allow remote connections to support the network infrastructure (on 28333 port)
 
-`sudo ufw allow 6550`
-
-`sudo ufw allow 7550`
+`sudo ufw allow 28333`
 
 ### Optionally, restrict client connection by specified IP address
 
-`sudo ufw allow from {YOUR_IP} to any port 28332`
+`sudo ufw allow from {YOUR_IP} to any port 28333`
 
 ### Important: add ssh (22 by default) port to the IP whitelist 
 
@@ -71,7 +69,7 @@
 
 ## Run twisterd node
 
-`./twisterd -rpcssl`
+`./twisterd -p 28333 -rpcssl`
 
 ## Run twisterd on startup
 
@@ -83,11 +81,11 @@ select nano editor
 
 add following line:
 
-`@reboot ./twister-core/twisterd`
+`@reboot ./twister-core/twisterd -p 28333`
 
 or SSL enabled 
 
-`@reboot ./twister-core/twisterd -rpcssl`
+`@reboot ./twister-core/twisterd -p 28333 -rpcssl`
 
 Ctrl+x 
 
@@ -103,4 +101,8 @@ press Y
 ## Issues 
 
 1. Ubuntu 18.04 have deprecated libboost dependencies, just upgrade it to 20.04 if you compiling latest twister-core version
-2. If ports 6550/7550 still closed, make sure you have dedicated (the white) IP and port forwarding enabled in the router (if exists)
+2. If port 28333 still closed, make sure you have dedicated (the white) IP and port forwarding enabled in the router (if exists)
+
+## Software
+[Automated command-line tool for simple and fast twister instance deployment](https://github.com/twisterarmy/twister-cli-installer)  
+[Installer script for the Twister Microblogging Software](https://github.com/twisterarmy/twister-install)

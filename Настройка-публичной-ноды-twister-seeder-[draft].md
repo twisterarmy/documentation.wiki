@@ -212,10 +212,10 @@ A. Для решения проблемы, необходимо в файле /e
 [Официальная документация](https://github.com/miguelfreitas/twister-seeder/blob/master/README.md)  
 [Help decentralize twister even more!](http://web.archive.org/web/20150318175101/http://twister.net.co/?p=410)
 
-Дополнительные инструменты
-[Go Language dns seeder for Bitcoin based networks ](https://github.com/gombadi/dnsseeder)
-[Go Language utility to encode/decode ip addresses for the Twister Network](https://github.com/gombadi/nonstd)
-[Generic altcoin DNS seeder](https://github.com/team-exor/generic-seeder)
+Дополнительные инструменты  
+[Go Language dns seeder for Bitcoin based networks ](https://github.com/gombadi/dnsseeder)  
+[Go Language utility to encode/decode ip addresses for the Twister Network](https://github.com/gombadi/nonstd)  
+[Generic altcoin DNS seeder](https://github.com/team-exor/generic-seeder)  
 
 ### Примечания
 

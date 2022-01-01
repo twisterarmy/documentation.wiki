@@ -212,7 +212,7 @@ https://github.com/miguelfreitas/twister-seeder/blob/4bffed04cee748b5354afc78f1c
 ***
 
 Q. После отключения сервиса systemd-resolved `sudo systemctl stop systemd-resolved` не работает обновление системы (нет подключения)   
-A. Для решения проблемы, необходимо в файле /etc/systemd/resolved.conf раскомментировать строку `DNSOverTLS=yes` и перезагрузить сервер, таким образом, порт 53 будет оставаться свободным.
+A. Для решения проблемы, необходимо в файле /etc/systemd/resolved.conf добавить строку `DNSOverTLS=no` и перезагрузить сервер, таким образом, порт 53 будет оставаться свободным.
 
 ### Ссылки
 

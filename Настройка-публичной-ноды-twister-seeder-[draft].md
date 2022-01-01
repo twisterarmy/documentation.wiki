@@ -82,10 +82,6 @@ Bandwidth: 100Kb per minute
 
 `DNSOverTLS=no`  
 
-Установите текущий адрес сервера в диретиве DNS  
-
-`DNS={SERVER_IP}`  
-
 
 ### Запуск  
 

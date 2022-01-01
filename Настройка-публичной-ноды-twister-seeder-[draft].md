@@ -222,7 +222,7 @@ A. Для решения проблемы, необходимо в файле /e
 
 Дополнительные инструменты  
 [Go Language dns seeder for Bitcoin based networks ](https://github.com/gombadi/dnsseeder)  
-[Go Language utility to encode/decode ip addresses for the Twister Network](https://github.com/gombadi/nonstd)  
+[Go Language utility to encode/decode ip addresses for the Twister Network](https://github.com/gombadi/nonstd)    
 [Generic altcoin DNS seeder](https://github.com/team-exor/generic-seeder)  
 
 ### Примечания

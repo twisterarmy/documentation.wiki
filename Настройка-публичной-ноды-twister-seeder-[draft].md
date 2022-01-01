@@ -25,10 +25,8 @@
 twisterarmyseed.tk NS twisterarmydns.tk, twisterarmydns2.tk  
 
 twisterarmydns.tk A Server IP  
-twisterarmydns.tk CNAME twisterarmyseed.tk  
 
 twisterarmydns2.tk A Server IP  
-twisterarmydns2.tk CNAME twisterarmyseed.tk 
 ```
 При регистрации данные домены были добавлены в корзину и оформлены на 12 месяцев бесплатно. 
 В процессе они могут быть пролонгированы на платной основе.

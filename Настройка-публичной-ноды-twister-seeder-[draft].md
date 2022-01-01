@@ -218,6 +218,7 @@ A. Для решения проблемы, необходимо в файле /e
 
 [Официальная документация](https://github.com/miguelfreitas/twister-seeder/blob/master/README.md)  
 [Help decentralize twister even more!](http://web.archive.org/web/20150318175101/http://twister.net.co/?p=410)
+[Generic DNS Seeder Setup Guide - UPDATED FOR 2021](https://bitcointalk.org/index.php?topic=5239304.0)
 
 Дополнительные инструменты  
 [Go Language dns seeder for Bitcoin based networks ](https://github.com/gombadi/dnsseeder)  

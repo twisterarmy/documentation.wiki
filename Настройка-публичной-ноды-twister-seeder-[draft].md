@@ -72,9 +72,9 @@ Bandwidth: 100Kb per minute
 
 `cd twister-seeder`
 
-`make`
+`make`  
 
-### Запуск
+### Настройка сервера  
 
 Отключите сервис systemd-resolved для освобождения 53 порта (Ubuntu)
 
@@ -85,6 +85,9 @@ Bandwidth: 100Kb per minute
 Установите текущий адрес сервера в диретиве DNS  
 
 `DNS={SERVER_IP}`  
+
+
+### Запуск  
 
 Запустите dnsseed от root
 

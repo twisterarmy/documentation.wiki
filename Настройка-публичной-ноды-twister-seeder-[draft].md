@@ -80,7 +80,11 @@ Bandwidth: 100Kb per minute
 
 /etc/systemd/resolved.conf
 
-`DNSOverTLS=yes`
+`DNSOverTLS=no`  
+
+Установите текущий адрес сервера в диретиве DNS  
+
+`DNS={SERVER_IP}`  
 
 Запустите dnsseed от root
 
